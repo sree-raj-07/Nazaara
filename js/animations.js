@@ -209,6 +209,11 @@
       if (e) e.preventDefault();
       if (isOpen) return;
       isOpen = true;
+      var navbar = document.querySelector('.navbar');
+      if (navbar) {
+        if (gsap) gsap.set(navbar, { clearProps: 'transform' });
+        else navbar.style.transform = '';
+      }
       menuBlock.classList.add('is-open');
       menuBlock.style.display = 'block';
       menuBlock.scrollTop = 0;
@@ -318,9 +323,20 @@
         } else if ((delta < 0 || y <= hideThreshold) && navHidden) {
           navHidden = false;
           if (gsap && !prefersReducedMotion) {
-            gsap.to(navbar, { yPercent: 0, duration: 0.4, ease: 'power2.out', overwrite: 'auto', force3D: true });
+            gsap.to(navbar, {
+              yPercent: 0,
+              duration: 0.4,
+              ease: 'power2.out',
+              overwrite: 'auto',
+              force3D: true,
+              onComplete: function () {
+                if (!navHidden) {
+                  gsap.set(navbar, { clearProps: 'transform' });
+                }
+              },
+            });
           } else {
-            navbar.style.transform = 'translateY(0%)';
+            navbar.style.transform = '';
           }
         }
         lastY = y;

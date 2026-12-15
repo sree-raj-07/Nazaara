@@ -6963,10 +6963,17 @@ body {
 /* Navbar stacking & smooth GPU transitions */
 .navbar {
   z-index: 900;
-  will-change: transform, background-color;
+  will-change: background-color;
 }
 .nav-menu-block {
   z-index: 950;
+  height: 100vh;
+  height: 100dvh;
+}
+.nav-menu-open-button {
+  padding: 6px 0;
+  position: relative;
+  z-index: 2;
 }
 .nav-menu-block.is-open {
   overflow-y: auto;
@@ -7106,7 +7113,7 @@ body {
 
 /* Home Services: keep asymmetrical stagger within container on 992px-1360px */
 .home-service {
-  overflow: hidden;
+  overflow-x: clip;
 }
 @media screen and (min-width: 992px) {
   .service-card._01,
@@ -7327,21 +7334,34 @@ body {
   .nav-left-column {
     min-height: auto;
     height: auto;
-    padding-top: 32px;
-    padding-bottom: 32px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .nav-left-column-inner {
+    width: 100%;
+    grid-row-gap: 24px;
+  }
+  .nav-link-wrapper {
+    width: 100%;
   }
   .nav-link {
-    font-size: clamp(36px, 5.5vw, 52px);
-    line-height: 1.14em;
-    height: clamp(42px, 6.2vw, 60px);
+    font-size: clamp(32px, 5.5vw, 52px);
+    line-height: 1.15em;
+    height: auto;
+    width: 100%;
+    padding: 6px 0;
+    overflow: visible;
+  }
+  .nav-link .nav-text:nth-child(2) {
+    display: none;
   }
   .nav-link-right-column {
     display: flex;
     grid-column: 1 / -1;
     min-height: auto;
     height: auto;
-    padding-top: 16px;
-    padding-bottom: 48px;
+    padding-top: 20px;
+    padding-bottom: 56px;
     justify-content: flex-start;
     border-top: 1px solid var(--border-color-02);
   }
@@ -7351,6 +7371,43 @@ body {
   .nav-menu-contact-info-block {
     max-width: none;
     grid-row-gap: 28px;
+  }
+
+  /* Tablet & Mobile Services: full-width dark-overlay cards so titles are 100% legible */
+  .nav-projects-collection-list-wrapper {
+    width: 100%;
+  }
+  .nav-project-collection-list,
+  .nav-project-collection-item {
+    width: 100%;
+  }
+  .service-card._01,
+  .service-card._02,
+  .service-card._03,
+  .service-card._04,
+  .service-card._05 {
+    width: 100%;
+    height: 360px;
+    right: 0%;
+  }
+  .service-card-image-block._01,
+  .service-card-image-block._02,
+  .service-card-image-block._03,
+  .service-card-image-block._04,
+  .service-card-image-block._05 {
+    width: 100%;
+    height: 100%;
+  }
+  .service-card-image-overlay {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  .service-card-title-block {
+    mix-blend-mode: normal;
+    color: var(--white);
+    inset: auto 0% 0% 0%;
+    max-width: 100%;
+    padding: 28px;
+    z-index: 2;
   }
 
   .hero-top-block {
@@ -7444,7 +7501,7 @@ body {
   .nav-link {
     font-size: 32px;
     line-height: 1.15em;
-    height: 37px;
+    height: auto;
   }
   .nav-menu-contact-item {
     flex-flow: column;
@@ -7469,16 +7526,24 @@ body {
   .service-card._03,
   .service-card._04,
   .service-card._05 {
+    width: 100%;
     height: auto;
-    min-height: 250px;
+    min-height: 240px;
   }
-  .service-card-image-block {
+  .service-card-image-block,
+  .service-card-image-block._01,
+  .service-card-image-block._02,
+  .service-card-image-block._03,
+  .service-card-image-block._04,
+  .service-card-image-block._05 {
+    width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
   }
   .service-card-title-block {
-    max-width: 220px;
-    inset: 16% 0% 0%;
-    padding-right: 12px;
+    max-width: 100%;
+    inset: auto 0% 0% 0%;
+    padding: 20px;
   }
 
   .project-mobile-card {
