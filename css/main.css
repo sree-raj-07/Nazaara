@@ -6985,21 +6985,68 @@ body {
 .nav-menu-block-inner {
   padding-left: var(--_spacing---section-padding--page-vertical-padding);
   padding-right: var(--_spacing---section-padding--page-vertical-padding);
-  grid-column-gap: clamp(32px, 4.5vw, 90px);
+  grid-column-gap: clamp(32px, 4vw, 80px);
 }
-.nav-left-column,
-.nav-link-right-column {
-  height: auto;
-  min-height: 100vh;
+@media screen and (min-width: 992px) {
+  .nav-menu-block-inner {
+    height: 100vh;
+    height: 100dvh;
+    align-items: stretch;
+  }
+  .nav-left-column {
+    height: 100%;
+    padding-top: clamp(24px, 4vh, 56px);
+    padding-bottom: clamp(24px, 4vh, 56px);
+    min-width: 0;
+  }
+  .nav-left-column-inner {
+    grid-row-gap: clamp(20px, 3.2vh, 48px);
+  }
+  .nav-link-project-marquee-column {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .nav-link-right-column {
+    height: 100%;
+    padding-top: clamp(24px, 4vh, 56px);
+    padding-bottom: clamp(24px, 4vh, 56px);
+    min-width: 0;
+  }
+  .nav-menu-contact-info-block {
+    grid-row-gap: clamp(24px, 3.5vh, 48px);
+  }
+  .nav-menu-contact-item {
+    grid-column-gap: 16px;
+  }
+  .nav-menu-contact-details-title-block {
+    flex: 0 0 clamp(96px, 8.5vw, 128px);
+    font-size: clamp(13px, 1.05vw, 16px);
+  }
+  .nav-menu-contact-description-block {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .nav-menu-contact-link,
+  .nav-menu-contact-description-block .paragraph-p1 {
+    font-size: clamp(14px, 1.15vw, 18px);
+    overflow-wrap: anywhere;
+  }
 }
 .nav-link {
   display: flex;
   flex-flow: column;
   justify-content: flex-start;
   align-items: flex-start;
-  font-size: clamp(42px, 4.6vw, 72px);
+  font-size: clamp(36px, 4.1vw, 68px);
   line-height: 1.12em;
-  height: clamp(47px, 5.2vw, 81px);
+  height: 1.12em;
+}
+.nav-link .nav-text {
+  line-height: 1.12em;
+  flex: none;
 }
 .nav-close-button.white .button-text {
   color: var(--white);
